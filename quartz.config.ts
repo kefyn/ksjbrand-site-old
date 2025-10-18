@@ -95,3 +95,20 @@ const config: QuartzConfig = {
 }
 
 export default config
+export default defineConfig({
+  site: {
+    // your public site URL for canonical links
+    // (adjust later if you use a custom domain)
+    baseUrl: "https://kefyn.github.io/ksjbrand-site",
+    title: "KSJ Brand",
+    description: "Notes, ideas, and project updates from Kefyn Judson.",
+  },
+
+  // (optional) ignore files/folders you don’t want published
+  ignorePatterns: [
+    "**/.obsidian/**",
+    "**/.trash/**",
+    "**/~$*",
+    "**/*.tmp",
+  ],
+})

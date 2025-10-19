@@ -21,22 +21,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: 'pnpm'
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+      - name: Enable Corepack (pnpm)
+        run: corepack enable
+
+      - name: Setup pnpm 9
+        run: corepack prepare pnpm@9 --activate
 
       - name: Install deps
         run: pnpm install --frozen-lockfile=false
 
-      - name: Build Quartz
-        run: pnpm quartz build --verbose
-        # Quartz outputs to "public" by default
+      - name: Build site
+        run: pnpm run build
+        # Quartz writes to ./public by default
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

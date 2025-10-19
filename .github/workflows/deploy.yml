@@ -2,8 +2,8 @@ name: Deploy Quartz
 
 on:
   push:
-    branches: [ main ]         # deploy automatically on every push to main
-  workflow_dispatch:           # still allow manual runs
+    branches: [ main ]     # auto-deploy on push to main
+  workflow_dispatch:       # allow manual run too
 
 permissions:
   contents: read
@@ -24,21 +24,21 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'   # Quartz is Node 18+, 20/22 are fine
+          node-version: '22'
 
-      - name: Install pnpm
+      - name: Enable pnpm
         run: corepack enable && corepack prepare pnpm@9 --activate
 
-      - name: Install
+      - name: Install deps
         run: pnpm install --frozen-lockfile
 
       - name: Build site
-        run: pnpm build         # Quartz starter exposes "build" in package.json
+        run: pnpm build           # runs "quartz build" from package.json
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public          # Quartz outputs to /public by default
+          path: public            # Quartz outputs to /public by default
 
   deploy:
     needs: build

@@ -21,31 +21,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node 20
+      # >>> THIS is the important change <<<
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: 'pnpm'
 
-      - name: Enable Corepack (pnpm)
-        run: corepack enable
-
-      - name: Prepare pnpm 9
-        run: corepack prepare pnpm@9 --activate
-
-      - name: Restore pnpm cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.pnpm-state
-          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-${{ runner.os }}-
+      - name: Enable Corepack & pnpm 9
+        run: |
+          corepack enable
+          corepack prepare pnpm@9 --activate
+          node -v
+          pnpm -v
 
       - name: Install deps
         run: pnpm install --frozen-lockfile=false
 
-      - name: Build site (to ./public)
+      - name: Build Quartz (outputs to ./public)
         run: pnpm run build
 
-      - name: Upload artifact
+      - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: public

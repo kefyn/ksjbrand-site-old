@@ -25,24 +25,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          # IMPORTANT: don't request pnpm cache here unless pnpm is already installed
-          # cache: 'pnpm'
 
-      - name: Enable Corepack & pnpm 9
+      - name: Build Quartz (CLI)
         run: |
-          corepack enable
-          corepack prepare pnpm@9 --activate
-          node -v
-          pnpm -v
+          npx --yes quartz@latest build
+          # Quartz emits to ./public by default
 
-      - name: Install deps
-        run: pnpm install --frozen-lockfile=false
-
-      - name: Build Quartz
-        run: pnpm run build
-        # Quartz outputs to ./public by default
-
-      - name: Upload pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: public

@@ -101,7 +101,7 @@ export default defineConfig({
     // (adjust later if you use a custom domain)
     baseUrl: "https://kefyn.github.io/ksjbrand-site",
     title: "KSJ Brand",
-    description: "Notes, ideas, and project updates from Kefyn Judson.",
+    description: "Managing and posting articles from Kefyn Judson.",
   },
 
   // (optional) ignore files/folders you don’t want published

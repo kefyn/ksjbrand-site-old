@@ -21,12 +21,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # >>> THIS is the important change <<<
       - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'pnpm'
+          # IMPORTANT: don't request pnpm cache here unless pnpm is already installed
+          # cache: 'pnpm'
 
       - name: Enable Corepack & pnpm 9
         run: |
@@ -38,8 +38,9 @@ jobs:
       - name: Install deps
         run: pnpm install --frozen-lockfile=false
 
-      - name: Build Quartz (outputs to ./public)
+      - name: Build Quartz
         run: pnpm run build
+        # Quartz outputs to ./public by default
 
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v3

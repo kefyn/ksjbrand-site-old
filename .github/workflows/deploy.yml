@@ -2,8 +2,8 @@ name: Deploy Quartz
 
 on:
   push:
-    branches: [ main ]     # auto-deploy on push to main
-  workflow_dispatch:       # allow manual run too
+    branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -21,24 +21,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: 20
 
-      - name: Enable pnpm
-        run: corepack enable && corepack prepare pnpm@9 --activate
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
 
       - name: Install deps
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile=false
 
-      - name: Build site
-        run: pnpm build           # runs "quartz build" from package.json
+      - name: Build Quartz
+        run: pnpm quartz build --verbose
+        # Quartz outputs to "public" by default
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public            # Quartz outputs to /public by default
+          path: public
 
   deploy:
     needs: build
@@ -47,6 +50,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
